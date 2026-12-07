@@ -485,3 +485,31 @@ def test_setup_opens_owned_repo_and_reports_migration(tmp_path):
     assert "bayes-lessons v2" in (tmp_path / "Index.md").read_text(encoding="utf-8")
     code, body = setup_run(tmp_path, "--dry-run")
     assert body["would_write"] == []
+
+
+@pytest.mark.parametrize("quote", ["/flow-rsi", "  /new_bug_fix ", "/flow-rsi /bayes-lessons", "/Users/nicole/x/SKILL.md", "/flow-rsi。"])
+def test_human_quote_that_is_only_a_command_is_refused(env, quote):
+    cabinets(env)
+    code, body = run(env, "note", "--tag", "Nicole/纠正", "--claim", "agent 自己查出的漏", "--human", "--quote", quote, "--grows", "agent")
+    assert code == 2 and body["reason"] == "human-quote-is-command"
+    assert not (env["repo"] / ".bayes_lessons" / "brain.jsonl").exists()
+
+
+def test_human_quote_with_a_command_inside_is_still_her_words(env):
+    cabinets(env)
+    code, body = run(env, "note", "--tag", "Nicole/决定", "--claim", "她要拿 SKILL 理解截图", "--human", "--quote", "测试 用 /a/flow-rsi/SKILL.md 来 理解", "--grows", "both")
+    assert code == 0 and body["status"] == "stored"
+
+
+def test_template_approve_refuses_a_bare_command(env):
+    cabinets(env)
+    (env["repo"] / ".bayes_lessons" / "template.md").write_text("# 框架\n", encoding="utf-8")
+    code, body = run(env, "template", "--approve", "--quote", "/bayes-lessons-setup")
+    assert code == 2 and body["reason"] == "human-quote-is-command"
+
+
+def test_discussed_quote_that_is_only_a_command_does_not_open_the_gate(env):
+    co_built(env)
+    code, body = note_a(env, "--grows", "both", "--discussed", "/flow-rsi")
+    assert code == 2 and body["reason"] == "human-quote-is-command"
+    assert note_a(env, "--grows", "both", "--discussed", "这一条 /flow-rsi 里我们对过")[0] == 0

@@ -17,6 +17,7 @@ Flow Coding 技能目录。先读 [Soul.md](Soul.md) 与 [Agents.md](Agents.md)�
 ```
 学习层    self-reflect-after-bug-fix
 认知层    bayes-lessons-setup → bayes-lessons（不在交付八段上）
+          flow-rsi（交换·比较·反复：拿现实、实践和原件迭代认识，再落到新稿、旧库、规则和记忆）
                 ↑ deliver 关账后上来（默认）
 交付层    classify → define → plan → build → verify → review → QA_Check → deliver
             │         │         └────────── new_feature_pick_and_implement ──────────┘
@@ -67,7 +68,8 @@ once / keep：[templates/tests.md](flow-coding-software-engineering/templates/te
 | 夹 | 作用 | 状态 |
 | --- | --- | --- |
 | [bayes-lessons-setup/](bayes-lessons-setup/SKILL.md) | 启用 Nicole × 本仓的一份库：`scripts/setup.py` 打开 `.bayes_lessons/`、生成元数据框架 `template.md`；填框架、定柜子、第一次 investigate 捕捉事件数据 | ✅ |
-| [bayes-lessons/](bayes-lessons/SKILL.md) | agent 的贝叶斯大脑：按柜子 `recall --tag` 整柜重算；`note` 用原文片段作出处；`link` 存认知不当先验；一个人 + 一个仓库一份库，元数据框架 `template.md` | ✅ |
+| [flow-rsi/](flow-rsi/SKILL.md) | Recursive Self-Improvement：交换·比较·反复是迭代认识的原理，不是清单，也不只是案头核对。拿新材料碰记录、认识、实践和自己的规则记忆，错在哪改哪；一轮先看认识变了没有，再看三处都变了；记忆按 bayes-lessons 落，知 · 行 · 信一圈。`scripts/verify_quotes.py` 只查稿 → 原件的引号 | ✅ |
+| [bayes-lessons/](bayes-lessons/SKILL.md) | agent 的贝叶斯大脑：按柜子 `recall --tag` 整柜重算；`note` 用原文片段作出处；`link` 存认知不当先验；一个人 + 一个仓库一份库，元数据框架 `template.md`；对事件、差异、异常敏感，不回避矛盾、漏洞、冲突；知 · 行 · 信和 flow-rsi 共用一圈 | ✅ |
 
 ### 设计（交付前停）
 

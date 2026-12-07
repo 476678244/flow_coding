@@ -68,3 +68,20 @@ def test_superseded_link_stays_hidden_after_restart(tmp_path):
     l2 = run(a, home, "link", "--tag", "利率", "--text", "隔夜先紧，长端后紧", "--based-on", fid, "--supersedes", l1)[1]["id"]
     body = run(a, home, "recall", "--tag", "利率")[1]
     assert [l["id"] for l in body["links_not_prior"]] == [l2]
+
+
+def test_borrowed_human_quote_written_before_the_gate_is_reported_after_restart(tmp_path):
+    """看得见的一块 Nicole 柜石头 → 进程退出、新会话 → 仍能当她说过的话来用：门闩之前写进库的借名石头，新进程 doctor 报出来，撤回后不再报。"""
+    home, a = tmp_path / "brain", repo(tmp_path / "a")
+    run(a, home, "cabinets", "--name", "Nicole", "--desc", "她做过说过的事")
+    real = run(a, home, "note", "--tag", "Nicole/纠正", "--claim", "她纠正：不要停在案头", "--human", "--quote", "不应该 局限于 案头工作")[1]["id"]
+    old = {"op": "note", "id": "f-000bad", "ts": "2026-12-07T08:09:23+08:00", "tags": ["Nicole/纠正"], "claim": "agent 自己查出的漏",
+           "kind": "fact", "source": {"type": "human", "quote": "/flow-rsi", "date": "2026-12-07"}, "when": "2026-12-07", "grows": "agent"}
+    with (a / ".bayes_lessons" / "brain.jsonl").open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(old, ensure_ascii=False) + "\n")
+    code, body = run(a, home, "doctor")
+    assert code == 0 and [r["id"] for r in body["human_quote_command"]] == ["f-000bad"]
+    assert real not in [r["id"] for r in body["human_quote_command"]]
+    fixed = run(a, home, "note", "--tag", "Nicole/纠正", "--claim", "她说的是这一句", "--human", "--quote", "交换比较反复 是 原理性的东西", "--retracts", "f-000bad")
+    assert fixed[0] == 0
+    assert run(a, home, "doctor")[1]["human_quote_command"] == []

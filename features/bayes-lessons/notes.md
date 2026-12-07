@@ -33,3 +33,6 @@
 本仓库没有 `features/_template/`。本夹按 `/new_feature_req` 的必备文件清单组装，`track/` 从 `skills/flow-coding-software-engineering/templates/track/` 拷来再换了占位符。没有拷 SafeClaw 的 `docs/features/_template-frontend`。
 
 讨论依据见 [references/Index.md](references/Index.md)。圆桌没有收场存档，合同按当时已经对齐的两词边界起草。
+
+- 2026-12-07 洞：`--human` 的原话只是一个命令也被收进 Nicole 柜 → [track/bug-2026-12-07-human-quote-is-command/02-define.md](track/bug-2026-12-07-human-quote-is-command/02-define.md)
+- 2026-12-07 待 new_bug_fix：`--url` 出处只查 `https?://`，不核 quote 在不在那一页（来自 [reflection](track/bug-2026-12-07-human-quote-is-command/reflection.md) 反三 #2）

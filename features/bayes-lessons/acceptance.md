@@ -32,3 +32,10 @@
 - [x] keep · template.md 由 setup 生成，开头 🧬 链回 setup 技能、骨架、/bayes-lessons、bayes.py；meta.json 记 template_from
 - [x] keep · template.md 是锁住的元数据：`template --approve --quote` 记一块 Nicole/决定、写 sha256、设只读；未批准的改动在 recall（`hint_template_changed`）、note（`warning`）、doctor（`template.changed`）里报出
 - [x] keep · setup 拒绝别人的仓库；自己的仓库写 cabinets.json、页面、启用说明，生成填好 person/repo 的 template.md、预置 Nicole 柜，报告 needs_migration；再跑 dry-run 无可写
+
+## bug-2026-12-07-human-quote-is-command
+
+合同：看得见的一块 Nicole 柜石头 → 跨过进程退出、新会话 → 仍能当她说过的话来用
+
+- [x] keep · `note --human --quote` 与 `template --approve --quote` 去掉命令和路径后没有字，拒收 `human-quote-is-command`；夹着命令的真话照收
+- [x] keep · 库里已有的借名石头（写在门闩之前）→ 新进程 `doctor` → `human_quote_command` 报出 id

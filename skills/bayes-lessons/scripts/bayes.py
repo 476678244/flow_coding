@@ -375,6 +375,11 @@ def source_status(source):
     return {"line_now": line, "moved": line != source.get("line")}
 
 
+def command_only(quote):
+    """去掉 / 开头的词（斜杠命令、路径）之后一个字都没有：这是她敲的命令，不是她说的话。"""
+    return not re.search(r"[^\W_]", re.sub(r"(?<!\S)/\S*", "", quote))
+
+
 def build_source(ctx, opts):
     quote = opts.get("quote", "").strip()
     if not quote:
@@ -382,6 +387,8 @@ def build_source(ctx, opts):
     if len(quote) > 400:
         return None, "quote-too-long"
     if "human" in opts:
+        if command_only(quote):
+            return None, "human-quote-is-command"
         return {"type": "human", "quote": quote, "date": now()[:10]}, None
     if opts.get("commit"):
         if ctx.root is None:
@@ -587,6 +594,8 @@ def cmd_note(ctx, opts):
         if opts.get("grows") and grows is None:
             return reject("bad-grows", grows=list(GROWS))
         discussed = opts.get("discussed", "").strip()
+        if discussed and command_only(discussed):
+            return reject("human-quote-is-command", hint="--discussed 要贴她讨论时说的话，不是她敲的命令")
         if meta.get("admission") == "co-built":
             if not (cobuilt_ok(source, meta.get("cobuilt", [])) or discussed):
                 return reject("not-co-built", hint=f"只收 {meta.get('person', 'Nicole')} 和 agent 一起经历过的：--human 原话、共建记录里的行，或加 --discussed \"她讨论时的原话\"")
@@ -765,10 +774,14 @@ def cmd_doctor(ctx, opts):
                     if "/" in t:
                         counts[t] = counts.get(t, 0) + 1
         lonely = sorted(t for t, n in counts.items() if n == 1)
+        borrowed = [{"id": r["id"], "tags": r.get("tags", []), "claim": r["claim"], "quote": r["source"]["quote"]}
+                    for r in notes if r["id"] not in retracted and (r.get("source") or {}).get("type") == "human"
+                    and command_only(r["source"].get("quote", ""))]
         store = ctx.store()
         tstate = {k: v for k, v in template_state(store).items() if k != "sha256"} if store else None
         return out({"checked": len(notes) - len(retracted & set(by_id)), "template": tstate, "moved": moved, "lost": lost,
-                    "stale_links": stale, "lonely_subtags": lonely})
+                    "stale_links": stale, "lonely_subtags": lonely,
+                    "human_quote_command": borrowed})
     except Corrupt as exc:
         return reject("corrupt", at=str(exc))
 
@@ -788,6 +801,8 @@ def cmd_template(ctx, opts):
         quote = opts.get("quote", "").strip()
         if not quote:
             return reject("no-quote", hint="上锁要有她批准或要求改框架的原话")
+        if command_only(quote):
+            return reject("human-quote-is-command", hint="她敲的命令不是她的原话；贴她批准或要求改框架的那句话")
         if "<填" in frame.read_text(encoding="utf-8"):
             return reject("template-unfilled")
         meta = store.meta()

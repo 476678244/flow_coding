@@ -5,7 +5,8 @@ description: >-
   Agent 的贝叶斯大脑，粒度是「一个人 + 一个仓库」：每个仓库根 .bayes_lessons/ 是 Nicole 在这个仓库里的一份库。
   先读本库的元数据框架 template.md（什么算数据、哪些柜、什么时候记），再在日常工作里捕捉具体事件数据
   （哪一周、谁、做了什么、读数多少、原文在哪），按柜子收（格物），整柜倒出来重算（致知），
-  上次的结论不当先验。方法论、规则、模板是元数据，不进库。初次启用走 /bayes-lessons-setup。
+  上次的结论不当先验。对事件、差异、异常敏感，联系对比，不回避矛盾、漏洞、冲突；知、行、信走成一圈。
+  方法论、规则、模板是元数据，不进库。初次启用走 /bayes-lessons-setup。
   Use when the user says /bayes-lessons、贝叶斯样本、记一条事实、调出事实、先 recall、按贝叶斯更新、格物、七彩的石头。
 disable-model-invocation: true
 ---
@@ -120,7 +121,52 @@ B=/Users/nicole/workspace/github/a476678244/flow_coding/skills/bayes-lessons/scr
 | `meta-source` | 出处是元数据 |
 | `inference` | claim 里有推论词：因此 / 所以 / 相当于 / 共识 / 预计 / 或将 / 应该 / 我认为… |
 | `quote-not-found` | 文件或 commit 里找不到这段原文 |
+| `human-quote-is-command` | `--human`、`--discussed` 或 `template --approve` 的原话去掉 `/…` 命令和路径后一个字都没有：她敲的命令不是她说的话 |
 | `unknown-cabinet` | 柜子没有登记 |
+
+## 对什么敏感，不回避什么
+
+Nicole 的原话（2026-12-07，在 flow_coding）：
+
+> 与beyes lessons 配合的部分 ， 对 差异 对异常 对事件 敏感，联系 对比  不回避矛盾 不回避 漏洞 不回避冲突，实事求是，知行信
+
+这是本技能和 [`/flow-rsi`](../flow-rsi/SKILL.md) 共用的一张表。flow-rsi 只写一轮里什么时候用它，不另抄一份。
+
+**敏感：来了一件事，先认它是哪一种。**
+
+| 来的是 | 怎么认 | 怎么落 |
+| --- | --- | --- |
+| **事件** | 已经发生的具体事：哪天、谁、做了什么、读数多少、原文在哪 | 一块 `fact`。一起经历过的才记 |
+| **和旧的一样** | `note` 返回的 `look_back` 里已经有 | 不记。四块一样留一块 |
+| **差异** | 和同柜旧石头不一样：读数、说法、口径、方向、同一个人前后两句 | `--kind difference`，旧的那块不动，两块都留 |
+| **异常** | 照旧认识不该发生的事发生了 | `--kind bayesian --overturns "被它改掉的那条"`。吃不准先 `--uncertain`，进 `to_verify` 等同柜下一块 |
+
+七彩是认识长出来的地方，也最容易被一句笼统的总结抹掉。反过来，`hint_colorful` 提醒七彩太多：普通石头才是底色，不要为了显得敏感把 fact 标成七彩。
+
+**联系对比。**
+- 纵：`recall --tag` 把一柜按 `--when` 排成一张表。同一个读数、同一个人、同一个技能，一周一周怎么走。
+- 横：同一周倒几个柜，看它们是不是在说同一件事，或者互相打架。
+- 找同一个前提用在不同的东西上，也找结论还在、前提已经不在了的。
+- 比出来的是认识，写进 `link` 或工作产物，不写进石头的 claim。
+
+**不回避。**
+- **矛盾**：两块石头打架，两块都留，标 `difference`。不取中间，不挑顺耳的那块，也不等「以后再看」就删掉一块。
+- **漏洞**：自己漏看、漏查、只查了一个方向，也是事件。技能仓记进 `洞` / `根因` 柜，出处是 bug 记录、测试、commit。投资库先写进共建记录（偏差卡、验证追踪、阅读笔记），再从那里取石头。证据有缺口，用 `--uncertain`，不硬下结论。
+- **冲突**：新原文和旧石头冲突，回原文定谁错。旧石头记错了，`--retracts` 换一条。旧认识被推翻，`--overturns`。旧 link 的依据没了，`doctor` 报 `stale_links`，重想一句再 `--supersedes`。
+- **不借名**：`--human --quote` 只放她真说过的那句话。她敲一个命令不是纠正：脚本拒收 `human-quote-is-command`，门闩之前进库的，`doctor` 报在 `human_quote_command`，用 `--retracts` 换掉。agent 自己查出来的错，记在对应的事实柜，带 `--file` 或 `--commit`，不记进 `Nicole/纠正`。
+- **不绕门槛**：素材没被一起讨论过，就不进库。想进，先拿去和她讨论（`--discussed`），或者先写进共建记录。
+
+**实事求是。** 石头只放发生过的事和原文。推论词、概率、百分之几被脚本挡住，这是门闩，不是麻烦。
+
+**知、行、信：一圈。**
+
+| | 是什么 | 在库里 |
+| --- | --- | --- |
+| **知** | 格物致知：拣石头，整柜重算，想出一句 | `note` · `recall --tag` · `link` |
+| **行** | 拿这个认识去做，或者等事件来验。先写下检验点：下一块该来什么石头，在哪个柜，看哪个数 | 检验点是还没发生的事，**不是石头**（「预计」「或将」会被挡住）。它写进工作产物：投资库的验证追踪卡、技能仓的 keep 测试或 bug 记录 |
+| **信** | 结果回来，信多少跟着石头走：问号转定、`--overturns`、`--retracts`、`--supersedes`。由样本说话，不由语气、不由谁说的 | 结果是新事件，照常 `note`；`review` 先送问号回来 |
+
+然后再知：下一轮 `recall` 先碰上一轮留下的检验点。这是《实践论》「实践、认识、再实践、再认识」落在一份库上的样子。没有新石头，信不动，这就是反复不是反复无常。
 
 ## 南添六讲 → 机制
 
@@ -155,7 +201,7 @@ python3 $B note --tag A股/走势 --when 26w40 --grows both --claim "…" --file
 python3 $B link --tag 根因 --grows both --text "想过的一句" --based-on f-…,f-… [--supersedes l-…]
 python3 $B cabinets --name 柜名 --desc "这一柜比什么"
 python3 $B review [--n 3] [--tag 柜]
-python3 $B doctor                                   # template / moved / lost / stale_links / lonely_subtags
+python3 $B doctor                                   # template / moved / lost / stale_links / lonely_subtags / human_quote_command
 python3 $B template                                 # 看 template.md 锁的状态
 python3 $B template --approve --quote "她要改框架或批准框架的原话"   # 上锁（只在她明确要求时）
 python3 $B export
@@ -166,10 +212,10 @@ python3 $B export
 ## 每一轮（已启用的仓库）
 
 1. **开工**：`recall`，读 `template.md`，看 `growth` 和 `hint_balance`；倒出和任务相关的柜，以及 `Nicole` 柜。
-2. **格物**：有新材料或新现象，按 `template.md` 的柜子一块块拣出来。
-3. **致知**：只用倒出来的 `facts` 整柜重算。看 `colorful` 和 `to_verify`；样本小就说样本小。
-4. **记石头**：只记一起经历过的；带 `--when`、原文、`--grows`；先看 `look_back`，不是差异就不记。Nicole 做了决定或纠正，当场用 `--human` 记下。
-5. **收工**：比旧 link 更深的一句才写 `link`。判断正文写进这次的工作产物。
+2. **格物**：有新材料或新现象，按 `template.md` 的柜子一块块拣出来。每一块先认是事件、一样、差异还是异常（见上面一节：对什么敏感，不回避什么）。
+3. **致知**：只用倒出来的 `facts` 整柜重算。先看 `colorful` 和 `to_verify`，再看上一轮的检验点来没来；样本小就说样本小。矛盾和漏洞摆出来，不抹平。
+4. **记石头**：只记一起经历过的；带 `--when`、原文、`--grows`；先看 `look_back`，不是差异就不记。Nicole 做了决定或纠正，当场用 `--human` 记下。agent 自己查出的错不借她的名。
+5. **收工**：比旧 link 更深的一句才写 `link`。判断正文和下一轮的检验点写进这次的工作产物。
 6. **温故**：`review` 送回来的读完；`doctor` 报 lost 就找新原文，`--retracts` 换一条。
 
 一件事说不出哪天发生、贴不出原文、是「应该怎么做」，或者不是两人一起经历过的，就不记。

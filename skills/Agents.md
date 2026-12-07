@@ -38,6 +38,7 @@ Soul.md → 本文件 → Index.md → 被点名的 SKILL.md
 | 洞已交付，问设计为何没防住 | [`/self-reflect-after-bug-fix`](self-reflect-after-bug-fix/SKILL.md) |
 | 为一个仓库做第一次建立 | [`/bayes-lessons-setup`](bayes-lessons-setup/SKILL.md)，不进八段 |
 | 仓库已启用，记事实、调事实 | [`/bayes-lessons`](bayes-lessons/SKILL.md)，不进八段 |
+| 交换比较反复、复盘、对照实际、复查、对原文 | [`/flow-rsi`](flow-rsi/SKILL.md)，不进八段；产物是认识的更新，落到三处（新稿 · 旧库 · 规则和记忆），不是清单，也不停在案头 |
 | 页面美不美 → 要定版 demo | [`/ui-design-roundtable`](ui-design-roundtable/SKILL.md)，build 前停 |
 | 跑 Playwright / 截图 / 5 阶段 | [`flow_coding_testing`](flow_coding_testing/SKILL.md) |
 | 三路日志、三角定位 | [`flow_coding_logging`](flow_coding_logging/SKILL.md) |

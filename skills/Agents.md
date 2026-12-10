@@ -39,6 +39,7 @@ Soul.md → 本文件 → Index.md → 被点名的 SKILL.md
 | 为一个仓库做第一次建立 | [`/bayes-lessons-setup`](bayes-lessons-setup/SKILL.md)，不进八段 |
 | 仓库已启用，记事实、调事实 | [`/bayes-lessons`](bayes-lessons/SKILL.md)，不进八段 |
 | 交换比较反复、复盘、对照实际、复查、对原文 | [`/flow-rsi`](flow-rsi/SKILL.md)，不进八段；产物是认识的更新，落到三处（新稿 · 旧库 · 规则和记忆），不是清单，也不停在案头 |
+| 拆活、派活、按性格分工、点子怎么变成执行、几种人格过一遍方案 | [`/flow-team`](flow-team/SKILL.md)，不进八段；叠在八段上，只说每段戴哪顶帽子。交接靠 team card，现实世界里的扳机归人 |
 | 页面美不美 → 要定版 demo | [`/ui-design-roundtable`](ui-design-roundtable/SKILL.md)，build 前停 |
 | 跑 Playwright / 截图 / 5 阶段 | [`flow_coding_testing`](flow_coding_testing/SKILL.md) |
 | 三路日志、三角定位 | [`flow_coding_logging`](flow_coding_logging/SKILL.md) |

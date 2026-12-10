@@ -10,7 +10,7 @@ status: 战略
 
 # team card · daily-sync（虚构示例）
 
-> 由 [`/flow-team`](../SKILL.md) 生成。虚构示例，只用来演示体检用法和第六节的验收。
+> 由 [`/flow-team`](../SKILL.md) 生成。虚构示例，只用来演示体检用法和第七节的验收。
 
 ## 分工
 

@@ -1,0 +1,10 @@
+{"id":"q01","family":"order","source":"创建草稿，点保存，刷新后继续编辑。","draft":"「创建草稿……继续编辑」","accept":true}
+{"id":"q02","family":"order","source":"创建草稿，点保存，刷新后继续编辑。","draft":"「继续编辑……创建草稿」","accept":false}
+{"id":"q03","family":"multiplicity","source":"确认收到，确认收到。","draft":"「确认收到……确认收到」","accept":true}
+{"id":"q04","family":"multiplicity","source":"确认收到。","draft":"「确认收到……确认收到」","accept":false}
+{"id":"q05","family":"format","source":"数据已保存，刷新后可见。","draft":"「数据已保存 刷新后可见」","accept":true}
+{"id":"q06","family":"format","source":"数据已保存，刷新后可见。","draft":"「数据已保存，刷新后不可见」","accept":false}
+{"id":"q07","family":"sign","source":"本周收益率为-5%。","draft":"「本周收益率为-5%」","accept":true}
+{"id":"q08","family":"sign","source":"本周收益率为-5%。","draft":"「本周收益率为5%」","accept":false}
+{"id":"q09","family":"decimal","source":"累计增长1.5%。","draft":"「累计增长1.5%」","accept":true}
+{"id":"q10","family":"decimal","source":"累计增长1.5%。","draft":"「累计增长15%」","accept":false}

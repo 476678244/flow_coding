@@ -17,7 +17,7 @@ ended_at:
 ## keep · 质量回归（必须跑）
 
 ```bash
-.venv/bin/python -m pytest features/__feature_id__ -v --tb=short
+python -m pytest features/__feature_id__ -v --tb=short
 ```
 
 | 项 | 结论 | 证据 |

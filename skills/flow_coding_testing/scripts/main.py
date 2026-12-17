@@ -286,15 +286,9 @@ def run(
     
     elif action == "report_completion":
         return {
-            "success": True,
-            "status": "completed",
-            "message": "Flow Coding 5阶段算法已完成执行",
-            "summary": {
-                "phases_executed": 5,
-                "verification_automated": True,
-                "attention_switches": "最小化",
-                "output": "经过验证的代码 + 测试基线 + 最终截图/报告"
-            }
+            "success": False,
+            "status": "unverified",
+            "error": "此接口没有测试执行记录。请提交本次 keep 命令、结果与验收证据。"
         }
     
     elif action == "run_playwright":
@@ -335,10 +329,10 @@ def run(
         return result
     
     elif action == "run_self_healing_loop":
-        # 自愈闭环：运行测试 -> 对比 -> 返回结果
         return {
             "success": True,
-            "mode": "self_healing_loop",
+            "mode": "guide",
+            "executed": False,
             "core_driver": "反馈，反馈，反馈！—— 每一次截图对比都是一次直接反馈",
             "description": "自愈闭环模式：开发者只需在意图层和最终判断层",
             "feedback_loop": {
@@ -422,7 +416,9 @@ async def _run_playwright_test(
             page = await context.new_page()
             
             # 导航到目标 URL
-            await page.goto(url, wait_until="networkidle")
+            response = await page.goto(url, wait_until="networkidle")
+            if response and response.status >= 400:
+                raise RuntimeError(f"HTTP {response.status}: {page.url}")
             result["page_loaded"] = True
             result["page_title"] = await page.title()
             result["final_url"] = page.url
@@ -430,6 +426,7 @@ async def _run_playwright_test(
             # 执行步骤
             if steps:
                 for i, step in enumerate(steps):
+                    action_type = None
                     try:
                         action_type = step.get("action")
                         selector = step.get("selector")
@@ -442,10 +439,16 @@ async def _run_playwright_test(
                             await page.fill(selector, value)
                         elif action_type == "wait":
                             await page.wait_for_selector(selector)
+                        elif action_type == "reload":
+                            response = await page.reload(wait_until="networkidle")
+                            if response and response.status >= 400:
+                                raise RuntimeError(f"HTTP {response.status}: {page.url}")
                         elif action_type == "screenshot":
                             # 中间截图
                             mid_path = step.get("path", f"{screenshot_path.rsplit('.', 1)[0]}_step{i}.png")
                             await page.screenshot(path=mid_path, full_page=step.get("full_page", True))
+                        else:
+                            raise ValueError(f"Unsupported action: {action_type!r}")
                         
                         result["steps_executed"].append({
                             "step": i,
@@ -460,6 +463,7 @@ async def _run_playwright_test(
                             "error": str(e)
                         })
                         result["errors"].append(f"Step {i} failed: {str(e)}")
+                        break
             
             # 最终截图
             await page.screenshot(path=screenshot_path, full_page=True)
@@ -476,8 +480,7 @@ async def _run_playwright_test(
             await context.close()
             await browser.close()
             
-            result["success"] = True
-            result["message"] = f"测试完成，截图已保存至 {screenshot_path}"
+            result["message"] = f"截图已保存至 {screenshot_path}"
             
             # 如果文件存在，读取为 base64
             if os.path.exists(screenshot_path):
@@ -490,6 +493,7 @@ async def _run_playwright_test(
         result["errors"].append(str(e))
         result["message"] = f"测试失败: {str(e)}"
     
+    result["success"] = result["screenshot_taken"] and not result["errors"]
     return result
 
 

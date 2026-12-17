@@ -36,7 +36,7 @@ disable-model-invocation: true
 | `track/bug-…/reflection.md` | 正文：原则 + 四问 + 反三 + 升级 | [templates/reflection.md](templates/reflection.md) |
 | `track/bug-…/self-reflect.md` | 学习层 gate（不是第 9 段） | [templates/self-reflect.md](templates/self-reflect.md) |
 
-不要写进根 `docs/` 当流水账。够格的 why 才进 [docs/decisions.md](../../../docs/decisions.md)。
+不要写进根 `docs/` 当流水账。够格的 why 才进 `docs/decisions.md`。
 
 ---
 
@@ -66,7 +66,7 @@ disable-model-invocation: true
 
 ## 自我反省：四问
 
-对照 [可见即可续](../../rules/visible-then-continuable.mdc)。禁止空答「没有问题」。
+对照 [可见即可续](../Agents.md)。禁止空答「没有问题」。
 
 ### 1. 测试设计
 

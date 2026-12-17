@@ -6,7 +6,7 @@
 
 - **跟踪（必填）**：[track/](track/Index.md) → 建夹已在 `_template/track/`
 - **两类测试**：[tests.md](tests.md)（与 [track/tests.md](track/tests.md) 须同文）
-- feature 夹本体从 [features/_template](../../../../features/_template/Index.md) 复制（必带 `references/` + `track/`）
+- feature 夹本体从 目标仓 `features/_template` 复制，缺时用[建夹工具](../scripts/feature.py)（必带 `references/` + `track/`）
 
 占位符：`__feature_id__`（kebab）· `__id__` / `__slug__`（下划线）。
 

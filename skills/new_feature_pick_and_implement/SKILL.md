@@ -23,19 +23,19 @@ classify → define → plan → build → verify → review → QA_Check → de
 | **plan**（若还薄）+ **build** → **verify** → **review** → **QA_Check** → **deliver** | 没有夹就写代码（先 [`/new_feature_req`](../new_feature_req/SKILL.md)） |
 | Phase 0 once + TDD keep；进度写 `track/03`–`08` | 已有产品洞（看见了下一步断了）→ [`/new_bug_fix`](../new_bug_fix/SKILL.md) |
 
-夹不存在或缺少 `Index.md` / `spec.md` / `acceptance.md` / `references/`：同一轮先把 req **整份**跑完，交人表写完**不要停**，再从 Phase 0 续。缺 `track/` 从 `_template/track` 补上。
+夹不存在或缺少 `Index.md` / `spec.md` / `acceptance.md` / `references/`：同一轮先把 req **整份**跑完，交人表写完**不要停**，再从 Phase 0 续。只缺 `track/` 从目标仓 `features/_template/track` 补上，没有模板用[建夹工具](../flow-coding-software-engineering/scripts/feature.py) 的 `FEATURE_ID --track-only`。
 
 进度只认 `features/<id>/track/`。once 不能勾 ✅；keep 才是门闩。本夹测试不要写到 `tests/` / `frontend/e2e/`。细则：[templates/tests.md](../flow-coding-software-engineering/templates/tests.md)。
 
-对照：模板 [features/_template](../../../features/_template/Index.md) · 规格夹 [features/](../../../features/) · [可见即可续](../../rules/visible-then-continuable.mdc) · 建夹技能 [new_feature_req](../new_feature_req/SKILL.md)
+对照：目标仓 `features/` · [可见即可续](../Agents.md) · 建夹技能 [new_feature_req](../new_feature_req/SKILL.md)
 
 一次只做一个 `feature-id`。产品洞 → `/new_bug_fix`。
 
 ## 选哪条
 
 1. 人点了 id / 路径 / 「做 clustering」→ 用那条。
-2. 没点名：列出 [features/Index.md](../../../features/Index.md) 里状态为「路线图已占，未实现」/ 📝、或已登记仍 ⬜ 的项，**一条**就做，多条就问人。
-3. **夹不存在**（`features/<id>/` 没有，或没有 `Index.md` + `spec.md` + `acceptance.md` + `references/`）：**不要停、不要边设计边写代码**。先把 `/new_feature_req` 整份跑完把夹建好（从 `features/_template` 复制，必带 `references/` 与 `track/`），再回到下面的 Phase 0 / 5–9。
+2. 没点名：列出 `features/Index.md` 里状态为「路线图已占，未实现」/ 📝、或已登记仍 ⬜ 的项，**一条**就做，多条就问人。
+3. **夹不存在**（`features/<id>/` 没有，或没有 `Index.md` + `spec.md` + `acceptance.md` + `references/`）：**不要停、不要边设计边写代码**。先把 `/new_feature_req` 整份跑完把夹建好（按 req 选择目标仓或内置模板，必带 `references/` 与 `track/`），再回到下面的 Phase 0 / 5–9。
 
 本仓库规格夹是 `features/<id>/`（`Index.md` · `spec.md` · `acceptance.md` · `notes.md` · `plan.md` · **`references/`** · **`track/`**）。冲突以本夹 `spec.md` + `acceptance.md` 为准。本 feature 的测试只放本夹。
 
@@ -94,21 +94,21 @@ demo 已在夹里则对照建议态；缺 demo 的前端主题先补再实现。
 按本夹 `acceptance.md` / `plan.md` 跑 **keep**。本仓库默认：
 
 ```bash
-.venv/bin/python -m pytest features/<id> -v --tb=short
+python -m pytest "features/${FEATURE:?}" -v --tb=short
 ```
 
 本 feature 的测试只跑本夹。有 `test_<slug>_e2e.spec.ts` 再跑该文件（仍在本夹）。跨 feature 冒烟才动 `tests/`。regression 必须真跨边界（reload / 新 db 连接 / 新 `create_app`）。Mock 流式接口不能代替 persist。  
 「从未创建」Fail Fast 不能代替「创建过再丢内存」。
 
-绿了之后**同一步做 review**（`06-review.md`）：security（HTML 消毒、无 token、不爬全文）· quality（一次一件、中文编辑语气、逻辑可单测）· performance（无新全库扫描、抓取有超时与并发上限）。任一面未过不进第 8 步。
+绿了之后**同一步做 review**（`06-review.md`）：按[总管](../flow-coding-software-engineering/SKILL.md)检查 security、quality、performance。任一面未过不进第 8 步。
 
 ### 8. 验收勾选
 
 门闩因**对的原因**绿，才：
 
-- 先跑全库 `.venv/bin/python -m pytest tests features -q --tb=short`；`test-report.md` · `acceptance-report.md` 对照本跑次  
+- 先跑全库 `python -m pytest -q --tb=short`；`test-report.md` · `acceptance-report.md` 对照本跑次
 - `features/<id>/acceptance.md` 勾 **keep** 项  
-- [features/Index.md](../../../features/Index.md) 该行 ⬜/📝→✅  
+- `features/Index.md` 该行 ⬜/📝→✅
 - 夹内 `Index.md` 状态改成已落地（写清哪几条绿）  
 - `track/07-qa-check.md` 出门闩勾完  
 
@@ -117,7 +117,7 @@ demo 已在夹里则对照建议态；缺 demo 的前端主题先补再实现。
 ### 9. guide + evidence
 
 证据留在本夹：`test-report.md` · `acceptance-report.md` · `track/08-deliver.md`。  
-交付写清人怎么打开：后端 `http://127.0.0.1:8000`，前端 `http://127.0.0.1:5173`。改过前端 / API 后 HMR 不够就重启。
+交付写清人怎么打开：写实际入口和端口。改过前端 / API 后 HMR 不够就重启。
 
 ## 交人
 

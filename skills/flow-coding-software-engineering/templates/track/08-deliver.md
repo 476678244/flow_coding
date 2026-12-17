@@ -12,14 +12,14 @@ ended_at:
 
 ## Gate in
 
-- [ ] [07-qa-check.md](07-qa-check.md) `status=done`（未实现停在 define 则 QA 为 skipped，本段仍交人）
+- [ ] [07-qa-check.md](07-qa-check.md) `status=done`（只要合同在 define 交人，后续阶段保持 not_started）
 
 ## 交付
 
 | 项 | 是否改 | 路径 / why |
 | --- | --- | --- |
 | docs | 是 / 否 | 只改已有篇；没有新 why 不开长文 |
-| guide | 是 / 否 | :8000 / :5173 |
+| guide | 是 / 否 | 实际入口和端口 |
 | product design thinking | 必写 | 读者看见什么；是否更少更准；故意不做 → `notes.md` |
 
 ## 交人（keep 与 once 分开写）

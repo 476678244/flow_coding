@@ -17,8 +17,8 @@ ended_at:
 ## keep · 质量回归（门闩）
 
 ```bash
-.venv/bin/python -m pytest features/__feature_id__ -v --tb=short
-.venv/bin/python -m pytest tests features -q --tb=short
+python -m pytest features/__feature_id__ -v --tb=short
+python -m pytest -q --tb=short
 ```
 
 | 套件 | 命令 | 结果（贴摘要，全文进 `test-report.md`） |
@@ -33,7 +33,7 @@ ended_at:
 
 | 探测 | 做了 / 未做 | 证据 |
 | --- | --- | --- |
-| 浏览器主路径（精选 → 一条 → 来源 → 被降噪 → mute，只走碰到的步） | | |
+| 浏览器主路径（创建并看见 X → 跨边界 → 执行 Y 并检查结果） | | |
 | 一次性截图 / curl | | |
 
 没有浏览器：写明未做。不得假装做过。once 做了也不代替 keep。
@@ -42,7 +42,7 @@ ended_at:
 
 - [ ] `acceptance.md` 对应 keep 条
 - [ ] 夹内 Index 已落地
-- [ ] [features/Index.md](../../../features/Index.md) 📝/⬜ → ✅
+- [ ] `features/Index.md` 📝/⬜ → ✅
 
 ## Gate out
 

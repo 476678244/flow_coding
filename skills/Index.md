@@ -33,7 +33,20 @@ Flow Coding 技能目录。先读 [Soul.md](Soul.md) 与 [Agents.md](Agents.md)�
 内容层    flow-vedio（代码出讲解视频，不在交付管道上）
 ```
 
-图例：✅ 可跑（有 `SKILL.md`）。愿望不要标 ✅。
+图例：✅ 已提供入口，不代表行为已通过验收。每次改技能跑[跨技能回归](../tests/test_skill_contracts.py)；没有实际执行、仅有说明或跳过的用例都不算验证。
+
+### 怎么知道还能用
+
+在仓库根、已装 pytest 和 Playwright 的 Python 环境中运行 `python -m playwright install chromium`，再跑 `python -m pytest tests features -q -rs`。Linux 无显示器时加 `xvfb-run -a`。缺浏览器依赖时本地测试可跳过，不能据此宣称浏览器验收通过。
+
+| 检查 | 能证明什么 |
+| --- | --- |
+| 入口 | 技能名与目录、目录表、路由表和本地链接一致；不证明模型能正确选技能 |
+| [建夹与接续](flow-coding-software-engineering/scripts/feature.py) | 看得见的合同夹 → 跨过进程退出 → 仍能定位下一段并写回；缺段、跳段、阻塞、占位有反例 |
+| 验证 | 看得见的草稿 → 跨过刷新 → 仍能编辑；失败和未知动作不得报成功 |
+| 引文 | 顺序颠倒的片段不算原话；只查字面，不裁决含义 |
+
+下一批按[评测集研究与公开样本](../evals/README.md)先测 `flow-team` 的停与续，再测只给新会话记录页、不给历史时能否找到卡、打开交付页、追加一轮并保留上一轮。路径能打开和判断正确分开验。
 
 ### 三件套
 

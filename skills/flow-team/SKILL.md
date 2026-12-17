@@ -9,20 +9,28 @@ description: >-
   stages, right/wrong markers, where to stop, how much can be lost), NTJ 战术 (sequencing,
   the numbers, fine control; turn the knob up only after the curve is smooth), STJ 执行
   (follow the plan, no second thoughts, pull the trigger). NTP re-enters as 抬头看路 between
-  战术 and 执行; it is the only way to change a started plan, and it needs evidence. Types
-  label roles, never people. Sixty points per role is enough. Each role is its own pass with
-  its own inputs, product and limits; roles hand off through a team card on disk, not
-  memory. Two uses: turn an idea into execution, or put an existing plan through all five
-  types. Works for investment and coding; on code it overlays the delivery stages and is not
-  a new pipeline. Use when the agent splits or assigns work, or when the user says
-  flow-team, MBTI, MBTI 分工, 按性格分工, 分工, 角色, 点子怎么变成执行, or 几种人格过一遍方案.
+  战术 and 执行; it is the only way to change a started plan, and it needs evidence. A round
+  that has landed is not the end: when the situation calls for it, open another round, ask
+  the three questions again, and let the roles that match judge that round. Types label
+  roles, never people. Sixty points per role is enough. Each role is its own pass with its
+  own inputs, product and limits; roles hand off through a team card on disk, not memory.
+  The card is a task ledger: rounds are appended, not overwritten. Two uses: turn an idea
+  into execution, or put an existing plan through all five types. Works for investment,
+  coding, and HTML creation; on code it overlays the delivery stages and is not a new
+  pipeline. For HTML creation, one temporary split studio page is used while working, then
+  split into delivery and process-record pages, while the card remains the continuation
+  truth. Use when the agent splits or assigns work, or when the user says flow-team,
+  MBTI, MBTI 分工, 按性格分工, 分工, 角色, 点子怎么变成执行, 再迭代一轮, 创作 HTML,
+  or 几种人格过一遍方案.
 ---
 
 # /flow-team · 以 MBTI 为基石的分工
 
 flow-team 从 MBTI 出发，也立在 MBTI 上。拆活之前，先用 MBTI 的三个维度问这一块要哪一种脑子，再派。不要把整件事交给一个最能干的 pass 一口气干完。后面的五格、检查点、分配规则、交接卡，都是从这三问推出来的。
 
-这不是交付八段里的一段，也不是第十条管道。它是 agent 分配任务时的方法论：拆活有脉络，每块活有一个类型，对的类型干对的事。
+这不是交付八段里的一段，也不是第十条管道。它是 agent 分配任务时的方法论：拆活有脉络，每块活有一个类型，对的类型干对的事。五格走完、产物落盘，方法还在。情况变了、需要再判断，就再开一轮；每一轮按当时的情况重问三问，由对上的类型来判断。
+
+一轮是判断的单位，不是卡的单位。卡跟着任务走；只要任务没换，下一轮就在同一张 team card 里追加。前一轮砍掉的、抬头看路看见的、产物在哪，不能被新一轮抹掉。
 
 ## 一、基石：MBTI 三问定格
 
@@ -46,7 +54,8 @@ flow-team 从 MBTI 出发，也立在 MBTI 上。拆活之前，先用 MBTI 的�
 
 几条推论：
 
-- **还没做的事跟 N 商量，已经在做的事跟 S 商量。** 启动之后有疑问，不回 N 格去改方向，走抬头看路。
+- **还没做的事跟 N 商量，已经在做的事跟 S 商量。** 同一轮里执行单已经发出，半道的疑问走抬头看路，不回 N 格改这一轮的方向。新的一轮是新的情况，三问重问；问出来是 N，就由 N 格判断这一轮。
+- **抬头看路和下一轮的分界看判断对象。** 同一产物还没落盘，反馈改的是这张执行单，走抬头看路。产物落盘后又出现新事实或新需求，开下一轮。反馈指向方法或规则而不是产物，就以方法为对象开一轮，不顺手改产物；若这个对象已经和原任务无关，另开一张卡并互链。
 - **F 和 T 不互相顶替。** 望远镜看不清细节，显微镜看不见方向。一个 pass 不同时戴两种镜头。
 - **P 格不收口，J 格要交能检查的东西。** 要求发散格交结论，它就不是发散了。要求战略格一直开放，它就交不出停点。
 - **抬头看路由 NTP 来做，因为它不收口。** 它只提醒局面变了、供参考，决定还是回到 J 格去下。
@@ -68,15 +77,16 @@ flow-team 从 MBTI 出发，也立在 MBTI 上。拆活之前，先用 MBTI 的�
 
 1. **先认格，再派。** 每块活先按第一节问三句，定它要哪一格，一块活只戴一顶帽子。同一个 pass 一边发散一边评判，点子会被当场掐死；一边定战略一边执行，计划会在临场被改乱。
 2. **六十分就够。** 不追求一个最强的 pass 包办，也不把某一格磨到满分才交接。格派对了，比单格做得最强更重要。
-3. **顺序不倒，不急着算。** 顺序是发散 → 收敛 → 战略 → 战术 → 执行。先算了，后面每一步都会被那个数带着走。所以发散格和收敛格看不到草案里的数字，也看不到用户已有的方案，算账留到战术格。
+3. **顺序不倒，不急着算。** 顺序是发散 → 收敛 → 战略 → 战术 → 执行。生成用法里，先算了，后面每一步都会被那个数带着走，所以草案里的数字和用户已有的方案先不给发散格、收敛格，算账留到战术格。原始材料里印着的数不是草案数字；发散和收敛可以把它们当事实背景，但不能在这两格做减法、比较大小或排计划。体检用法相反：已有方案是检查对象，五格都能看；要隔离的是上游已经写出的体检结论，不让下游抄。
 4. **每格看见的东西不同。** 发散看背景和过去的故事；收敛看点子清单；战略看两三条路；战术看战略栏；执行只看执行单。上游的草稿不往下游传。能开子 agent 就一格一个；不能开，就按格分 pass，每个 pass 开头写明这一格是谁、能看什么、交什么。
-5. **交接靠卡，不靠记忆。** 每格把产物写进同一张卡（[templates/team-card.md](templates/team-card.md)），下一格只读卡。换了会话、清了记忆，卡还在，事情就能接着做。
-6. **问对格。** 还没启动时有疑问，回发散格、收敛格去问；已经启动了，问战术格和执行格：照单该怎么做。
-7. **启动后只有抬头看路能改计划，而且要带证据。** 证据要是自己识别出来的现象。别人的一句话、一条新闻，不能直接改执行单。它先进抬头看路：写清什么变了、凭什么、碰到哪一阶段的对错标志，再定停、继续，还是回到哪一格。拿实际情况来对照，用 [`/flow-rsi`](../flow-rsi/SKILL.md)。
+5. **交接靠卡，不靠记忆。** 每格把产物写进同一张卡（[templates/team-card.md](templates/team-card.md)），下一格只读卡。换了会话、清了记忆，卡还在，事情就能接着做。卡上的事实、推断、待检验要分得开：事实带原文或路径，推断写明是哪一格比出来的，还没发生的检验点不当结果。
+6. **问对格。** 同一轮里还没发出执行单，疑问回这一轮的发散、收敛。执行单已经发出，问战术和执行：照单该怎么做。新的一轮先重问三问，问出来是哪格，就由哪格判断。
+7. **同一轮里，执行单发出之后，只有抬头看路能改这一轮的计划，而且要带证据。** 证据要是自己识别出来的现象。别人的一句话、一条新闻，不能直接改执行单。它先进抬头看路：写清什么变了、凭什么、碰到哪一阶段的对错标志，再定停、继续，还是回到哪一格。拿实际情况来对照，用 [`/flow-rsi`](../flow-rsi/SKILL.md)。新情况要另开一轮时，不拿抬头看路代替那一轮的三问。
 8. **风险先于收益。** 战略格先把曲线做成不太会输，战术格再旋旋钮：先定曲调，再开大音量。用收益导向排计划，容易赌大、赌过、赌迟。
 9. **算账的格要直言不讳。** 战术格发现上游错了，直接写错在哪、风险有多大。不绕弯，也不为了顺着用户把错说软。
-10. **用不着的格不硬凑。** 小活可能只要战术和执行两格；开放的点子才从发散开始。卡上写明跳了哪格、为什么跳。
-11. **现实世界里的扳机归人。** 下单、付款、发布、对外发消息，agent 只写到执行单，由人来按。agent 不越格替人扣扳机。
+10. **用不着的格不硬凑。** 小活可能只要战术和执行两格；开放的点子才从发散开始。卡上写明跳了哪格、为什么跳。再开一轮也一样：先按当时的情况重问三问，对上的格才上场。不把五格再走一遍当作迭代。
+11. **一轮落盘，方法不收口。** 这一轮的产物可以交出去。情况变了、需要再判断，就再开一轮。每一轮自己的三问、自己的格，帽子不沿用上一轮。没有新情况，不空转一轮。新情况要能在卡上落成证据：一条后来的事实、一个实践结果，或人的明确新要求；是人的要求就抄原话或写路径，不写「感觉该再来一轮」。
+12. **现实世界里的扳机归人。** 下单、付款、发布、对外发消息，agent 只写到执行单，由人来按。agent 不越格替人扣扳机。
 
 ## 四、两种用法
 
@@ -84,7 +94,9 @@ flow-team 从 MBTI 出发，也立在 MBTI 上。拆活之前，先用 MBTI 的�
 
 **体检：已有方案，五格各挑一遍。** 方案已经在了，五格依次挑刺：发散找黑天鹅，收敛找没说出口的假设，战略找停点、时间和押在同一件事上的风险，战术算账、做敏感性和横向比，执行问「给我一条能照着做的单」。挑出的东西写进卡的「体检」栏，并写明方案改不改。
 
-## 五、两个领域
+两种用法都是一轮。产物落盘之后，下一轮用哪一种、哪几格上场，按当时的情况重问三问。对不上的格这一轮不演。
+
+## 五、两个领域，一种创作场面
 
 ### 投资
 
@@ -109,6 +121,27 @@ flow-team 从 MBTI 出发，也立在 MBTI 上。拆活之前，先用 MBTI 的�
 
 卡放在 `features/<id>/track/team-card.md`。
 
+### 创作 HTML
+
+创作 HTML 不是第三个领域，而是一种跨领域的可见产物形态。投资 HTML 的 `domain` 仍是投资，`surface` 才是创作 HTML；写代码的 HTML 同理。
+
+创作过程中只有一个工作室 HTML，按 21:9 超宽屏左右分屏。左半是目标页的最新状态，右半是分工看板。人同时看见稿和团队。每一格写完，左右一起更新。发散和收敛仍然看不到草案里的数字；右屏可以写「这一格还不能看数字」，不把数填进左屏。途中起本地服务，打开浏览器让人看。
+
+需要动起来才看得懂的部分，做成可交互的图，让人更快看见方向、观点和逻辑。原图留在旁边当证据。不把材料上没印的数画进图里。交互显出对不上、合不上，不替材料算出一个新结论。
+
+这一轮收工时，工作室拆成交付页和记录页，工作室文件不留。这里有四样东西，不能混：
+
+| 东西 | 生命周期 | 是什么 |
+|------|----------|--------|
+| 工作室 HTML | 创作中临时 | 左右合上的过程面。可以删；状态不许只存在它身上 |
+| 交付 HTML | 收工后保留 | 左半的成稿。给人看，可以有交互。不带创作中的自动刷新，也不承担看板 |
+| 记录 HTML | 收工后保留 | 右半分工的人读视图。留下来回看谁留了什么、砍了什么、抬头看路改过什么。必须写 team card 的路径 |
+| team card | 跨轮保留 | agent 的接续真本。产物栏写交付页、记录页路径；下一轮只凭它和持久产物接上 |
+
+记录 HTML 是 team card 的人读视图，不是第二张卡。「接续真本」只说明新会话从哪接，不凌驾事实和原话。能从卡生成就从卡生成；手写也可以，但收工至少同步轮次总账、留/砍、抬头看路和产物路径。两者不一致时，回事实和原话查，哪边错改哪边；卡改了，再同步视图。交付 HTML 和记录 HTML 互相写路径；记录 HTML 还要写 team card 的路径。记录页不改交付页里的句子。
+
+下一轮要改页时，工作室可以再合上：用交付 HTML 做左屏初值，用 team card 和记录 HTML 做右屏初值。新一轮的执行单说到了，才改交付页。上一轮的两页和卡都留着，不覆盖。
+
 ## 六、一轮怎么走
 
 1. **开工。** 仓库启用了 [`/bayes-lessons`](../bayes-lessons/SKILL.md) 的，先 `recall`。
@@ -116,17 +149,28 @@ flow-team 从 MBTI 出发，也立在 MBTI 上。拆活之前，先用 MBTI 的�
 3. **按顺序跑格。** 每格只读卡上的上游栏，只写自己那一栏。
 4. **战略栏是闸门。** 阶段、对错标志、停点、最多能输多少，四样缺一样就不进战术。
 5. **抬头看路。** 执行前看一次；执行中碰到触发条件再看。
-6. **收工。** 卡末写「这一轮」：跳了哪格、为什么，抬头看路看见了什么，谁扣的扳机。记忆按该库的 bayes-lessons 规矩落。
+6. **这一轮收工。** 卡末写「这一轮」：跳了哪格、为什么，抬头看路看见了什么，谁扣的扳机，产物在哪。记忆按该库的 bayes-lessons 规矩落。收工是这一轮落盘，方法不因此结束。
+7. **下一轮。** 情况变了、需要再判断，才开。开轮证据写进同一张卡的轮次总账，不另开一张卡覆盖上一轮：新事实或实践结果写路径，人的新要求写原话或出处。同时把 frontmatter 的 `current_round`、`mode` 和 `status` 改到新一轮。先写清判断对象，再重问三问，写进新一轮的「开轮」：什么情况、证据、三个答案、哪几格上场、哪几格这一轮不演。对象是一整块，就把三个答案写在开轮；还要拆块，就开轮写「见分工」，三问落到每块。没有新情况，不开新一轮。
 
 ## 七、验收
 
-可见即可续：
+可见即可续。通用门闩：
 
 ```
 看得见的 team card → 跨过 新 session、清掉对话记忆 → 仍能只凭这张卡做抬头看路，说出该停、继续还是回哪一格
 ```
 
-跑法：新开一个会话，只给它卡和一条新事件，不给对话历史。答不出来，说明卡没写够，要改的是卡，不是答案。
+创作 HTML 再加两条：
+
+```
+看得见的记录 HTML → 跨过 新 session → 仍能沿页面里的 team card 路径找到接续真本，说出上一轮产物在哪、下一轮该不该开
+```
+
+```
+看得见的交付 HTML + 记录 HTML + team card → 跨过 工作室文件删除、本地服务重启 → 仍能重新合上工作室，在新一轮执行单写到时继续改交付页
+```
+
+跑法：新开一个会话，只给它卡和一条新事件，不给对话历史。答不出来，说明卡没写够，要改的是卡，不是答案。创作 HTML 的跑法：不使用工作室文件，只给新会话记录 HTML；它要找到 team card，再从卡找到交付页和记录页，并说明怎样重新合上工作室。找不到，先补卡和路径，不补答案。
 
 示例卡（只用来演示体检和验收）：
 
@@ -137,6 +181,6 @@ flow-team 从 MBTI 出发，也立在 MBTI 上。拆活之前，先用 MBTI 的�
 
 | 技能 | 关系 |
 |------|------|
-| [`/flow-rsi`](../flow-rsi/SKILL.md) | 抬头看路时拿实际情况来对照；一轮下来认识的更新落到三处 |
+| [`/flow-rsi`](../flow-rsi/SKILL.md) | 抬头看路和开新轮时拿实际情况来对照；分清事实、推断、待检验；一轮下来认识的更新落到三处 |
 | [`/bayes-lessons`](../bayes-lessons/SKILL.md) | 记忆。检验点是还没发生的事，写在卡上，不进库 |
 | [`/flow-coding-software-engineering`](../flow-coding-software-engineering/SKILL.md) | 八段管道。flow-team 只说每一段该戴哪顶帽子 |

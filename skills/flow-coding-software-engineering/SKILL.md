@@ -19,6 +19,8 @@ classify → define → plan → build → verify → review → QA_Check → de
 
 跟踪：进度与出门闩**只认** `features/<id>/track/`（`_template` 已带）。每段只改对应 `0N-*.md` 的 `status`。上一段 `done`（或规则允许的 `skipped`）才能开下一段。`templates/` 里同名底稿是栏位展开，填完必须回写 track，不要两处各写各的。
 
+换会话先从目标仓根运行 `python3 "$FLOW_SKILLS/flow-coding-software-engineering/scripts/feature.py" "$FEATURE" --resume`（`FLOW_SKILLS` 是技能目录绝对路径，`FEATURE` 是已选 id）。按 `next.path` 读下一段；`blocked` 先解阻，非零退出先核对缺件和顺序。`next: null` 仅指八段已填完，不证明测试通过。仅适用本目录格式的 feature 主轨，bug 子轨按自身文件读取。
+
 测试分两类，禁止混报。细则 [templates/tests.md](templates/tests.md)：
 
 | 类 | 面向 | 能勾 ✅ |
@@ -26,11 +28,11 @@ classify → define → plan → build → verify → review → QA_Check → de
 | **once** | 开发过程的一次性探测（Phase 0、手点、探路 PW、日志） | **不能** |
 | **keep** | 产品质量回归（本夹 unit / regression / 可见面 e2e；仅跨 feature 的才进 `tests/`） | **可以**（可见面必须跨边界） |
 
-对照：[Soul.md](../../../Soul.md) · [Agents.md](../../../Agents.md) · [可见即可续](../../rules/visible-then-continuable.mdc) · [features/Agents.md](../../../features/Agents.md)
+目标仓路径以其仓库根为准，不相对技能安装目录解析。对照[技能约定](../Agents.md)。
 
-先读 Soul → Agents → [features/Index.md](../../../features/Index.md)。动手前问：这是让今天该读的**更少、更准**，还是把管子加粗？管子加粗 → 停，问人。
+先读目标仓已有的 Soul → Agents → `features/Agents.md` → `features/Index.md`。动手前问：这是让今天该读的**更少、更准**，还是把管子加粗？管子加粗 → 停，问人。
 
-本仓库**没有** SafeClaw 的 `TC-*`、`test.regression.discover`、`docs/features/_template`。路线图就是 `features/<id>/`。不要跑 `bash test/run_regression.sh`，除非用户本轮明确要求。
+路线图就是 `features/<id>/`。命令以目标项目的测试配置与 CI 为准；下文 Python 示例在已激活的项目环境中执行，非 Python 项目换成等价测试。
 
 ## 停 / 转
 
@@ -80,7 +82,7 @@ S：表可以短，plan 可写进 `notes.md`。M/L：必须有 `features/<id>/pl
 
 有可见面先问三句（可见即可续）。答不上来先问人。
 
-走 [new_feature_req](../new_feature_req/SKILL.md) 建夹（从 `features/_template` 复制，必带 `references/` 与 `track/`）。夹内至少钉：
+走 [new_feature_req](../new_feature_req/SKILL.md) 建夹（目标仓模板优先，否则用[内置脚手架](scripts/feature.py)，必带 `references/` 与 `track/`）。夹内至少钉：
 
 | 产物 | 写哪 | 必须含 |
 | --- | --- | --- |
@@ -103,7 +105,7 @@ S：表可以短，plan 可写进 `notes.md`。M/L：必须有 `features/<id>/pl
 
 边界：进程重启 / uvicorn reload / 新 sqlite 连接 / 新 `create_app` / 刷新页。同进程内存断言不算门闩。
 
-[features/Index.md](../../../features/Index.md) 占行 📝 或 ⬜。禁止把愿望标 ✅。
+`features/Index.md` 占行 📝 或 ⬜。禁止把愿望标 ✅。
 
 ---
 
@@ -115,9 +117,9 @@ S：表可以短，plan 可写进 `notes.md`。M/L：必须有 `features/<id>/pl
 
 | 节 | 写清 |
 | --- | --- |
-| arch design pattern | 改哪些模块（业务进可单测模块，不堆路由 / Vue）；配置只进 `src/config.py` |
-| dependency | 新增库/服务必须点名。默认禁止 Postgres / Redis / Docker / 后端 Node。没有 key 时降噪仍可用 |
-| solution | 用哪条现有管道（OPML→抓取→聚类→打分→配额→精选 / 落选可审计），不另造平行分类 |
+| arch design pattern | 改哪些模块；沿用目标仓的业务分层和配置入口 |
+| dependency | 新增库或服务必须点名，说明必要性、缺失时的行为和替代方案 |
+| solution | 从用户入口追到状态保存与恢复，指出复用的路径和本次改动点 |
 | steps_milestones | 有序切片；每片写清 once 探测 + 将红的 keep |
 | UT（keep） | `features/<id>/test_<slug>_unit.py` 要锁的函数/API 合同 |
 | playwright ts scripts_e2e | **入库**才算 keep，文件在本夹：`features/<id>/test_<slug>_e2e.spec.ts`。一次性探路 PW 是 once，记入 `track/04-build.md`。无 DOM：写 `N/A`，不要建 `frontend/e2e/` |
@@ -153,7 +155,7 @@ S：表可以短，plan 可写进 `notes.md`。M/L：必须有 `features/<id>/pl
 **检查**：tests check · acceptance check · bug fix · anti fragile · dependency double check。
 
 ```bash
-.venv/bin/python -m pytest features/<id> -v --tb=short
+python -m pytest "features/${FEATURE:?}" -v --tb=short
 ```
 
 | 项 | 过关标准 |
@@ -174,8 +176,8 @@ S：表可以短，plan 可写进 `notes.md`。M/L：必须有 `features/<id>/pl
 
 | 面 | 本仓库要点 |
 | --- | --- |
-| security | 展示 HTML 必须消毒；未消毒内容不得 `\|safe`。不写 token/账号。不爬全文绕过 RSS |
-| quality | 一次一件；文案中文、编辑语气；纸色墨色、禁紫色渐变卡片。业务逻辑可单测。父合同（停止、刷新可续、轨入口）不改语义 |
+| security | 展示外部 HTML 必须消毒，不写 token/账号，遵守目标仓的数据边界 |
+| quality | 一次一件；沿用产品语言和视觉约定，业务逻辑可单测，既有合同不改语义 |
 | performance | 无新的全库扫描；抓取有超时与并发上限；没要求就不加 LLM 主路径 |
 
 L：把三面各写 3–6 条到 `features/<id>/notes.md`（或 plan 末节）。S/M：表格式结论即可。
@@ -187,13 +189,13 @@ L：把三面各写 3–6 条到 `features/<id>/notes.md`（或 plan 末节）�
 **门闩**：只认 **keep**（夹内 regression / unit、全库、入库 e2e）· evidence。必须是**这一次**的命令输出。浏览器手走是 once，单独不能勾 ✅。
 
 ```bash
-.venv/bin/python -m pytest features/<id> -v --tb=short
-.venv/bin/python -m pytest tests features -q --tb=short
+python -m pytest "features/${FEATURE:?}" -v --tb=short
+python -m pytest -q --tb=short
 ```
 
-有本夹 e2e：再跑 `features/<id>/test_<slug>_e2e.spec.ts`（前端 :5173 打同一套 `/api`）。改了阅读 / 打分 / 抓取 / 页面：至少 HTTP 打通 `GET /api/digest` 是精选、规则能写入、刷新有状态。
+有本夹 e2e：再跑 `features/<id>/test_<slug>_e2e.spec.ts`，按项目实际入口验证创建、跨边界和下一步。确认收集到对应测试，skip / fixme / 零用例均不能代替通过。
 
-有浏览器时走：打开精选 → 点开一条 → 看聚类来源 → 打开被降噪 → 加一条 mute（只走本改动碰到的步）。没有浏览器：写明未做的交互验证，验收不得假装做过。
+有浏览器时按本次合同走：创建并看见 X → 跨过约定边界 → 执行 Y 并检查结果。没有浏览器：写明未做的交互验证，验收不得假装做过。
 
 **evidence**（留在本夹，对照本次跑次）：
 
@@ -205,7 +207,7 @@ L：把三面各写 3–6 条到 `features/<id>/notes.md`（或 plan 末节）�
 
 测试绿而产品未做（fail-fast）：验收报告写 **未通过**，不得勾 `acceptance.md`、不得把 Index 标 ✅。
 
-门闩因**对的原因**绿，才勾验收、夹内 Index 改已落地、[features/Index.md](../../../features/Index.md) 📝/⬜ → ✅。禁止放宽断言换绿。
+门闩因**对的原因**绿，才勾验收、夹内 Index 改已落地、`features/Index.md` 📝/⬜ → ✅。禁止放宽断言换绿。
 
 ---
 
@@ -215,9 +217,9 @@ L：把三面各写 3–6 条到 `features/<id>/notes.md`（或 plan 末节）�
 
 | 项 | 何时写 | 写哪 |
 | --- | --- | --- |
-| docs | 行为或决策变了 | [docs/](../../../docs/Index.md) 里**已有**篇（product / architecture / decisions / usage / glossary）。解释 why，不复述 what。没有新 why 就不要新开长文 |
-| guide | 人怎么打开、怎么验变了 | `docs/usage.md`；夹内交人三步。后端 `http://127.0.0.1:8000`，前端 `http://127.0.0.1:5173` |
-| product design thinking | 每次必写，可短 | 读者看见什么、今天是否更少更准、故意不做的是什么。取舍进本夹 `notes.md`；够格的决策再记 [docs/decisions.md](../../../docs/decisions.md) |
+| docs | 行为或决策变了 | 目标仓 `docs/` 已有篇。解释 why，不复述 what |
+| guide | 人怎么打开、怎么验变了 | `docs/usage.md`；夹内交人三步，写实际入口 |
+| product design thinking | 每次必写，可短 | 读者看见什么、今天是否更少更准、故意不做的是什么。取舍进本夹 `notes.md`；够格的决策再记 `docs/decisions.md` |
 
 不要实现多用户、OAuth、云同步、未读红点、无限信息流。不要为了「智能」去掉落选列表。
 

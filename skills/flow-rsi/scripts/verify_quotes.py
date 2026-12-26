@@ -3,7 +3,7 @@
 
 Quotes are text inside 「」 (or another pair via --open/--close). Punctuation and
 whitespace are ignored; "……" "…" "／" split a quote into parts that must all appear
-in the same source file. Prints one line per quote that no source contains, with the
+in order without overlap in the same source file. Prints one line per quote that no source contains, with the
 longest fragment that was found, so a compressed paraphrase is easy to spot.
 
   python3 verify_quotes.py --target index.md --from "## 跨周" --to "未升格" \
@@ -11,11 +11,26 @@ longest fragment that was found, so a compressed paraphrase is easy to spot.
 """
 import argparse, glob, json, re, sys
 
-NOISE = r'[\s，,。.、…·*「」“”"!！?？~～+／/:：;；()（）\[\]【】—-]'
+# Keep signs and decimal points when removing prose punctuation.
+NOISE = r'[\s，,。、…·*「」“”"!！?？~～／/:：;；()（）\[\]【】—]|[.+-](?!\s*\d)'
 
 
 def norm(s):
     return re.sub(NOISE, '', s)
+
+
+def in_order(source, parts):
+    cursor = 0
+    for part in parts:
+        # An ellipsis must not turn the tail of -5%, 1.5% or 15% into 5%.
+        left = r"(?<![\d.+-])" if part[0].isdigit() else ""
+        right = r"(?!\d|\.\d)" if part[-1].isdigit() else ""
+        match = re.compile(left + re.escape(part) + right).search(source, cursor)
+        if match is None:
+            return False
+        start = match.start()
+        cursor = start + len(part)
+    return True
 
 
 def main():
@@ -38,8 +53,9 @@ def main():
         text = text[i:]
     if a.end:
         j = text.find(a.end, 1)
-        if j > 0:
-            text = text[:j]
+        if j < 0:
+            sys.exit(f'--to not found: {a.end}')
+        text = text[:j]
 
     files = sorted({f for g in a.corpus for f in glob.glob(g, recursive=True)})
     if not files:
@@ -51,7 +67,7 @@ def main():
     misses = []
     for q in quotes:
         parts = [norm(p) for p in re.split('……|…|／', q) if norm(p)]
-        if not parts or any(all(p in s for p in parts) for s in srcs.values()):
+        if not parts or any(in_order(s, parts) for s in srcs.values()):
             continue
         whole, best = norm(q), ''
         for L in range(len(whole), 3, -1):

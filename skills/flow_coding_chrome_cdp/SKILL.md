@@ -36,7 +36,7 @@ Flow Coding 验证端默认用 Playwright 内置 Chromium。但在以下场景�
 日常 Chrome 登录 Boss → --restart（sync）→ connectOverCDP → 只读浏览
 ```
 
-Soul 同源：[`flow_coding/Soul.md`](../../../flow_coding/Soul.md) · [`readonly_boss_hire/Soul.md`](../../../flow_coding/e2e/readonly_boss_hire/Soul.md)
+原则见[技能目录 Soul](../Soul.md)。
 
 ---
 

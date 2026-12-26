@@ -10,7 +10,7 @@ ended_at:
 
 ## Gate in
 
-- [ ] 已读 Soul · Agents · [features/Index.md](../../../features/Index.md)
+- [ ] 已读 Soul · Agents · `features/Index.md`
 - [ ] 已问：更少更准，还是管子加粗？
 
 ## 字段

@@ -27,9 +27,9 @@ classify → define → plan → build → verify → review → QA_Check → de
 | 进度写 `features/<id>/track/bug-<YYYY-MM-DD>-<slug>/`（见下） | 覆写该夹原有 `track/01–08`（那是 feature 自己的交付记录） |
 | | SafeClaw 的 `TC-*`、`test.regression.discover`、`logs/bugs/`、`safe_claw/`（本仓库没有） |
 
-**bug 子夹**：`cp -R features/_template/track features/<id>/track/bug-<YYYY-MM-DD>-<slug>`，八段 status 只改这里。旧夹没有 `track/` 也一样建这个子夹即可。学习层的 `reflection.md` / `self-reflect.md` 之后也落在同一子夹。
+**bug 子夹**：从目标仓 `features/_template/track`（缺时用[内置 track](../flow-coding-software-engineering/templates/track/Index.md)）复制到未占用的 `features/<id>/track/bug-<YYYY-MM-DD>-<slug>/`，补齐父目录，替换 feature id、测试文件名和相对路径。八段 status 只改这里。学习层的 `reflection.md` / `self-reflect.md` 之后也落在同一子夹。
 
-once vs keep：[templates/tests.md](../flow-coding-software-engineering/templates/tests.md)。可见即可续：[规则](../../rules/visible-then-continuable.mdc)。
+once vs keep：[templates/tests.md](../flow-coding-software-engineering/templates/tests.md)。可见即可续：[规则](../Agents.md)。
 
 一次只处理**一个**洞。用户说「先入账」：做到 define 停。给了症状并调用本命令：keep 先红，再修。**deliver 写完不要停**（除非用户只要修洞）：同一轮立刻跑 [`/self-reflect-after-bug-fix`](../self-reflect-after-bug-fix/SKILL.md)。
 
@@ -79,8 +79,8 @@ once vs keep：[templates/tests.md](../flow-coding-software-engineering/template
 ## verify · review · QA_Check
 
 ```bash
-.venv/bin/python -m pytest features/<id> -v --tb=short
-.venv/bin/python -m pytest tests features -q --tb=short
+python -m pytest "features/${FEATURE:?}" -v --tb=short
+python -m pytest -q --tb=short
 ```
 
 | 段 | 过关 |

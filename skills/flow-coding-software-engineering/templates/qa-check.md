@@ -5,18 +5,18 @@
 必须是**这一次**的命令输出。测试绿而产品未做：验收报告写未通过，不得勾 ✅。
 
 ```bash
-.venv/bin/python -m pytest features/__feature_id__ -v --tb=short
-.venv/bin/python -m pytest tests features -q --tb=short
+python -m pytest features/__feature_id__ -v --tb=short
+python -m pytest -q --tb=short
 ```
 
-有本夹 e2e：再跑 `features/__feature_id__/test___id___e2e.spec.ts`（:5173 → `/api`）。
+有本夹 e2e：再跑 `features/__feature_id__/test___id___e2e.spec.ts`（按项目实际入口）。
 
 | 门闩 | 命令 | 结果 |
 | --- | --- | --- |
 | 本夹 | | |
 | 全库 | | |
 | e2e | 无则 `N/A` | |
-| 浏览器主路径 | 精选 → 一条 → 来源 → 被降噪 → mute（只走碰到的步） | 做了 / 未做（写明） |
+| 浏览器主路径 | 创建并看见 X → 跨边界 → 执行 Y 并检查结果 | 做了 / 未做（写明） |
 
 证据：`test-report.md` · `acceptance-report.md` · 截图或真实 JSON。
 

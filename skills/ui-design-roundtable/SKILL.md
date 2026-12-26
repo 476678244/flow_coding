@@ -114,7 +114,7 @@ disable-model-invocation: true
 ### 9. 出定版 + 建 feature
 
 - 定版 demo 绑定**真实 `data-testid`**，每块标注来源组件文件，让它可直接照改。写到 `docs/features/<feature-id>/demo-<id>.html`。
-- 按仓库 [feature 约定](../../../docs/features/README.md) 建文件夹：`README.md`（合同/分层/仲裁/功能触点表/DOM 改动摘要/代码路径）、`problem.md`、`methodology.md`（行为 SoT）、`acceptance.md`（可勾选：三距离 + F1..Fn + 仲裁 + 回归）。
+- 按目标仓的 feature 约定建文件夹：`README.md`（合同/分层/仲裁/功能触点表/DOM 改动摘要/代码路径）、`problem.md`、`methodology.md`（行为 SoT）、`acceptance.md`（可勾选：三距离 + F1..Fn + 仲裁 + 回归）。
 - 在 `docs/features/README.md` 的「现有主题」表登记一行。
 
 ## 输出位置

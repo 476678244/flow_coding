@@ -162,7 +162,7 @@ Vibe Coding 的核心风险是 AI 生成"看起来对但实际错"的代码。**
 | `run_playwright` | **启动真实浏览器，执行可见测试并截图** |
 | `compare_screenshots` | **对比两张截图的差异（像素级）** |
 | `run_self_healing_loop` | 获取自愈闭环模式的说明 |
-| `report_completion` | 报告任务完成 |
+| `report_completion` | 无执行记录，返回 `unverified`，不代签验收 |
 
 ### run_playwright - 真实浏览器测试
 
@@ -182,6 +182,7 @@ run(
 ```
 
 **返回结果：**
+- `success`: 导航、每个步骤和最终截图均成功。仅支持 `click`、`fill`、`wait`、`reload`、`screenshot`；失败即停，保留诊断截图。截图成功不代表业务验收通过。
 - `screenshot_path`: 截图保存路径
 - `screenshot_base64`: Base64 编码的截图（供 AI 直接查看）
 - `page_title`: 页面标题

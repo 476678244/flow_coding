@@ -32,9 +32,9 @@ classify → define → plan → build → verify → review → QA_Check → de
 被 [`/self-reflect-after-bug-fix`](../self-reflect-after-bug-fix/SKILL.md) **嵌套**时：需求输入是出洞夹的 `track/bug-…/reflection.md`（原则 + 那一行反三）。建夹后 `notes.md` 注明来源。交人表写完**交回学习层**，不要接着实现。  
 单独跑：交人表之后停。
 
-对照：[features/_template](../../../features/_template/Index.md) · [features/Agents.md](../../../features/Agents.md) · 根 [Agents.md](../../../Agents.md) · [可见即可续](../../rules/visible-then-continuable.mdc)
+先读目标仓根与 `features/` 下已有的 Agents 约定，再核对[可见即可续](../Agents.md#嵌套同一条管道)。
 
-本仓库规格夹是 `features/<id>/`。没有 SafeClaw 的 `docs/features/_template-frontend`、`TC-*`、`test.regression.discover`。建夹只从 `features/_template/` 复制。
+目标仓有 `features/_template/` 优先用它；没有则用[随技能提供的建夹工具](../flow-coding-software-engineering/scripts/feature.py)。已有夹只补缺项，不覆盖、不重建。
 
 Fail Fast / 已有产品洞 → 改走 `/new_bug_fix`，不要开新主题夹。
 
@@ -57,12 +57,16 @@ Fail Fast / 已有产品洞 → 改走 `/new_bug_fix`，不要开新主题夹。
 
 ### 2. 建 feature 夹
 
-从本仓库模板复制，**必须带上 `references/` 与 `track/`**：
+从目标仓根执行。`FLOW_SKILLS` 指向包含总管的 `skills` 绝对目录。先按三问决定 `--dom` 或 `--no-dom`，**必须带上 `references/` 与 `track/`**：
 
 ```bash
-FEATURE=<feature-id>          # kebab-case
+FEATURE=example-feature       # 换成已确认、未占用的 id
 SLUG=${FEATURE//-/_}          # pytest / 本夹测试文件名
-cp -R features/_template "features/$FEATURE"
+if [ -d features/_template ]; then
+  test ! -e "features/$FEATURE" && cp -R features/_template "features/$FEATURE"
+else
+  python3 "${FLOW_SKILLS:?}/flow-coding-software-engineering/scripts/feature.py" "$FEATURE" --no-dom
+fi
 ```
 
 把夹内所有 `__feature_id__` 换成 `$FEATURE`、所有 `__id__` 换成 `$SLUG`（含文件名：`test___id___unit.py` → `test_<slug>_unit.py`，regression / e2e 同理）。
@@ -84,11 +88,11 @@ cp -R features/_template "features/$FEATURE"
 | `track/` | 八段跟踪；进度只认这里的 `status` |
 | 本夹测试 | `test_<slug>_unit.py` · `_regression.py`（**keep**）；有可见面再留 `_e2e.spec.ts` 与 `demo.html`。不要写到 `tests/` / `frontend/e2e/` |
 
-禁止把路线图愿望写成已落地。[features/Index.md](../../../features/Index.md) 新行走 📝 或 ⬜，不要 ✅。
+禁止把路线图愿望写成已落地。目标仓 `features/Index.md` 新行走 📝 或 ⬜，不要 ✅。
 
 ### 4. 占目录
 
-[features/Index.md](../../../features/Index.md) 加一行。不要往默认测试套件丢会红的空测试；占位文件保持 skip，直到实现阶段写真断言。
+在目标仓 `features/Index.md` 加一行（没有先建）。占位文件保持 skip / fixme，直到实现阶段写真断言；占位不算通过。
 
 ### 5. 交人
 

@@ -24,7 +24,7 @@ ended_at:
 | acceptance | `acceptance.md`（全未勾） | |
 | demo html | `demo.html` 或 `ui-design/ideas/…`（无 DOM 则 skipped） | |
 | references | `references/Index.md` | |
-| 夹已占行 | [features/Index.md](../../../features/Index.md) 📝/⬜ | |
+| 夹已占行 | `features/Index.md` 📝/⬜ | |
 
 ## 测试（只点名，不写断言）
 
